@@ -1,10 +1,10 @@
-/*! KIRION Atelier Cards v0.6.3
+/*! KIRION Atelier Cards v0.6.4
  * SPDX-License-Identifier: GPL-3.0-or-later
  * Copyright (c) 2026 KIRION. See NOTICE for the attribution requirements.
  * Minimal glass cards for Home Assistant: hero, tile, room, chips.
  * Styled through KIRION Atelier theme tokens; fall back to stock HA variables.
  */
-const VERSION = "0.6.3";
+const VERSION = "0.6.4";
 
 /* ---------------------------------------------------------------- i18n -- */
 
@@ -29,6 +29,7 @@ const I18N = {
       entity: "Encja", name: "Nazwa", icon: "Ikona", entities: "Encje",
       weather: "Pogoda", temperature: "Czujnik temperatury", humidity: "Czujnik wilgotności",
       navigation_path: "Ścieżka po kliknięciu nazwy", show_clock: "Pokaż zegar",
+      show_state: "Pokaż stan",
       tap_action: "Akcja kliknięcia", hold_action: "Akcja przytrzymania",
       title: "Tytuł", subtitle: "Podtytuł", alignment: "Wyrównanie",
       title_tap_action: "Akcja kliknięcia tytułu", subtitle_tap_action: "Akcja kliknięcia podtytułu",
@@ -49,6 +50,7 @@ const I18N = {
       entity: "Entity", name: "Name", icon: "Icon", entities: "Entities",
       weather: "Weather", temperature: "Temperature sensor", humidity: "Humidity sensor",
       navigation_path: "Path when the name is tapped", show_clock: "Show clock",
+      show_state: "Show state",
       tap_action: "Tap action", hold_action: "Hold action",
       title: "Title", subtitle: "Subtitle", alignment: "Alignment",
       title_tap_action: "Title tap action", subtitle_tap_action: "Subtitle tap action",
@@ -653,7 +655,7 @@ class AtelierTileCard extends AtelierCard {
 
   normalize(c) {
     if (!c.entity) throw new Error("entity is required");
-    return { ...c };
+    return { show_state: true, ...c };
   }
 
   watched() {
@@ -669,7 +671,7 @@ class AtelierTileCard extends AtelierCard {
           <div class="bubble">${iconMarkup(c.entity, c.icon)}</div>
           <div>
             <div class="name ellipsis" id="name"></div>
-            <div class="state ellipsis num" id="state"></div>
+            ${c.show_state ? `<div class="state ellipsis num" id="state"></div>` : ""}
           </div>
         </div>
         <div class="bar"><i></i></div>
@@ -694,9 +696,11 @@ class AtelierTileCard extends AtelierCard {
     applyTint(card, s);
     this.$("#name").textContent = nameOf(hass, s, this._config.name);
     const detail = detailOf(hass, s);
-    this.$("#state").textContent = detail ? `${stateText(hass, s)} · ${detail}` : stateText(hass, s);
+    const state = detail ? `${stateText(hass, s)} · ${detail}` : stateText(hass, s);
+    const line = this.$("#state");
+    if (line) line.textContent = state;
     this.$(".bar i").style.width = `${level ?? 0}%`;
-    this.$(".tile").setAttribute("aria-label", `${this.$("#name").textContent}: ${this.$("#state").textContent}`);
+    this.$(".tile").setAttribute("aria-label", line ? `${this.$("#name").textContent}: ${state}` : this.$("#name").textContent);
   }
 
   getGridOptions() {
@@ -1119,6 +1123,7 @@ class AtelierSpacerCard extends AtelierCard {
 // Thin wrapper around HA's own <ha-form>, so editors match the native UI.
 class AtelierEditor extends HTMLElement {
   static schema = [];
+  static defaults = {};
 
   // Override when the schema needs translated option labels.
   schema() {
@@ -1148,7 +1153,7 @@ class AtelierEditor extends HTMLElement {
     }
     this._form.hass = this._hass;
     this._form.schema = this.schema();
-    this._form.data = this._config;
+    this._form.data = { ...this.constructor.defaults, ...this._config };
   }
 }
 
@@ -1158,6 +1163,7 @@ const ACTIONS = [
 ];
 
 class TileEditor extends AtelierEditor {
+  static defaults = { show_state: true };
   static schema = [
     { name: "entity", required: true, selector: { entity: {} } },
     {
@@ -1166,6 +1172,7 @@ class TileEditor extends AtelierEditor {
         { name: "icon", selector: { icon: {} }, context: { icon_entity: "entity" } },
       ],
     },
+    { name: "show_state", selector: { boolean: {} } },
     ...ACTIONS,
   ];
 }

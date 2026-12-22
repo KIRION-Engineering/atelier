@@ -21,6 +21,7 @@ type: custom:kirion-atelier-tile-card
 entity: light.salon
 name: Salon                   # opcjonalnie
 icon: kirion:lamp-pendant      # opcjonalnie; domyślnie ikona Atelier dla stanu
+show_state: false             # opcjonalnie; ukrywa stan pod nazwą, domyślnie true
 tap_action: { action: toggle }      # domyślnie toggle dla przełączalnych
 hold_action: { action: more-info }  # domyślnie more-info
 ```
