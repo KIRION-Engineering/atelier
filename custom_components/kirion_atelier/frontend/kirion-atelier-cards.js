@@ -858,10 +858,10 @@ class AtelierRoomCard extends AtelierCard {
 class AtelierChipsCard extends AtelierCard {
   static styles = `
     ha-card {
+      --atelier-no-edge: none;
       background: none; border: none; box-shadow: none;
       backdrop-filter: none; -webkit-backdrop-filter: none; overflow: visible;
     }
-    ha-card::after { display: none; }
     .row {
       display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
       padding: 2px; justify-content: var(--chips-align, flex-start);
@@ -959,11 +959,11 @@ const isTemplate = (text) => typeof text === "string" && /\{\{|\{%/.test(text);
 class AtelierTitleCard extends AtelierCard {
   static styles = `
     ha-card {
+      --atelier-no-edge: none;
       background: none; border: none; box-shadow: none; overflow: visible;
       backdrop-filter: none; -webkit-backdrop-filter: none;
       padding: var(--title-padding, 24px 12px 16px); text-align: var(--title-align, start);
     }
-    ha-card::after { display: none; }
     h1 {
       margin: 0; font-size: var(--title-font-size, clamp(22px, 3vw, 28px)); font-weight: 600;
       line-height: 1.15; letter-spacing: -0.025em; color: var(--primary-text-color);
@@ -1072,11 +1072,11 @@ class AtelierSpacerCard extends AtelierCard {
   static styles = `
     :host { height: auto; }
     ha-card {
+      --atelier-no-edge: none;
       background: none; border: none; box-shadow: none; border-radius: 12px;
       backdrop-filter: none; -webkit-backdrop-filter: none;
       height: var(--spacer-height); display: grid; place-items: center;
     }
-    ha-card::after { display: none; }
     span { display: none; font-size: 12px; color: var(--secondary-text-color); }
     :host([preview]) ha-card { outline: 1px dashed var(--divider-color); outline-offset: -1px; min-height: 24px; }
     :host([preview]) span { display: block; }

@@ -2,6 +2,9 @@
 # Copyright (c) 2026 KIRION. See NOTICE for the attribution requirements.
 """End-to-end tests of KIRION Atelier inside a real Home Assistant instance."""
 
+from pathlib import Path
+import re
+
 from homeassistant import config_entries
 from homeassistant.components import frontend
 from homeassistant.core import HomeAssistant
@@ -65,6 +68,21 @@ async def test_config_flow_restarts_after_abandoned_form(hass, config_dir):
     # Finishing the setup also clears the abandoned form, so only one entry can exist.
     assert not flow.async_progress_by_handler(DOMAIN, include_uninitialized=True)
     assert len(hass.config_entries.async_entries(DOMAIN)) == 1
+
+
+def test_cards_without_a_surface_opt_out_of_the_glass_edge():
+    """The Glass module draws the edge; a card without a background must switch it off."""
+    frontend_dir = Path(__file__).parents[1] / "custom_components" / DOMAIN / "frontend"
+    glass = (frontend_dir / "kirion-atelier-glass.js").read_text(encoding="utf-8")
+    cards = (frontend_dir / "kirion-atelier-cards.js").read_text(encoding="utf-8")
+    assert "var(--atelier-no-edge, var(--atelier-edge, none))" in glass
+    blocks = re.findall(r"\n    ha-card \{\n.*?\n    \}", cards, re.S)
+    bare = [block for block in blocks if "background: none;" in block]
+    assert len(bare) == 3  # Chips, Title, Spacer
+    for block in bare:
+        assert "--atelier-no-edge: none;" in block
+    # The edge is not on the card's own ::after, so hiding that does nothing.
+    assert "ha-card::after" not in cards
 
 
 async def test_setup_serves_modules_panel_and_theme(hass, config_dir, hass_client):
