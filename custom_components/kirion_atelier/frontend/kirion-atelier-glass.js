@@ -40,6 +40,23 @@
       ${card} { --atelier-no-edge: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
       ${card} > * { --atelier-no-edge: initial; }`;
 
+  // Cards that merge several cards into one: only the outer card is glass. The
+  // inner ones would stack their translucent layers into visible stripes. The
+  // --outer-* copies keep other themes as they are, where --atelier-inner-* is
+  // not defined.
+  const ONE_GLASS = (extra = "") => `
+      ha-card {
+        --outer-filter: var(--ha-card-backdrop-filter);
+        --outer-background: var(--ha-card-background);
+        --outer-chip: var(--mush-chip-background);
+      }
+      ha-card > * {
+        --atelier-no-edge: none;
+        --atelier-backdrop: none;
+        --ha-card-backdrop-filter: var(--atelier-inner-filter, var(--outer-filter));
+        ${extra}
+      }`;
+
   // tag -> CSS adopted into that element's shadow root.
   const PATCHES = {
     // The edge is a layer above the card's content (inset shadows on the card
@@ -58,6 +75,12 @@
     "hui-markdown-card": NO_GLASS("ha-card.text-only"),
     "mushroom-title-card": NO_GLASS(),
     "mushroom-chips-card": NO_GLASS(),
+    // stack-in-card clears the inner backgrounds itself (unless told to keep
+    // them); vertical-stack-in-card relies on an opaque theme for that.
+    "stack-in-card": ONE_GLASS(),
+    "vertical-stack-in-card": ONE_GLASS(`
+        --ha-card-background: var(--atelier-inner-background, var(--outer-background));
+        --mush-chip-background: var(--atelier-fill, var(--outer-chip));`),
     // Bubble Card paints a pill inside a transparent ha-card: match its radius
     // (the card sets its own inline, hence !important),
     // skip the types without a surface, and tint an active climate card instead
@@ -198,13 +221,21 @@
     if (Array.isArray(ctor.elementStyles) && !ctor.elementStyles.includes(sheet)) {
       ctor.elementStyles.push(sheet);
     }
-    // Cards made without Lit: adopt it once Home Assistant has configured them.
+    // Cards made without Lit: adopt it as soon as they have a shadow root, which
+    // some create only after loading their children.
     if (!Array.isArray(ctor.elementStyles) && !ctor.prototype.setConfig.atelier) {
       const setConfig = ctor.prototype.setConfig;
       ctor.prototype.setConfig = function (...args) {
+        if (!this.shadowRoot) {
+          this.attachShadow = (init) => {
+            delete this.attachShadow;
+            const root = this.attachShadow(init);
+            adopt(this, sheet);
+            return root;
+          };
+        }
         const result = setConfig.apply(this, args);
         adopt(this, sheet);
-        requestAnimationFrame(() => adopt(this, sheet));
         return result;
       };
       ctor.prototype.setConfig.atelier = true;

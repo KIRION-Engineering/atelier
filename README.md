@@ -87,6 +87,41 @@ The line icons come from [Phosphor Icons](https://phosphoricons.com) (“light�
 
 YAML configuration of all cards: [docs/cards.md](docs/cards.md).
 
+### Works with other cards
+
+Checked with Atelier in light and dark mode:
+
+| Add-on | Tested version | Notes |
+|---|---|---|
+| [Mushroom](https://github.com/piitaya/lovelace-mushroom) | 5.5.1 | all cards and chips |
+| [Bubble Card](https://github.com/Clooos/Bubble-Card) | 3.4.3 | all card types, pop-ups included |
+| [card-mod](https://github.com/thomasloven/lovelace-card-mod) | 4.2.1 | your own styles, `::before` and `::after` included |
+| [button-card](https://github.com/custom-cards/button-card) | 7.1.1 |  |
+| [mini-graph-card](https://github.com/kalkih/mini-graph-card) | 0.14.0 |  |
+| [ApexCharts Card](https://github.com/RomRider/apexcharts-card) | 3.2.0 |  |
+| [Mini Media Player](https://github.com/kalkih/mini-media-player) | 1.17.0 |  |
+| [auto-entities](https://github.com/thomasloven/lovelace-auto-entities) | 1.16.1 |  |
+| [layout-card](https://github.com/thomasloven/lovelace-layout-card) | 2.4.7 |  |
+| [stack-in-card](https://github.com/custom-cards/stack-in-card) | 0.2.0 | merged cards share one sheet of glass |
+| [Vertical Stack In Card](https://github.com/ofekashery/vertical-stack-in-card) | 1.1.4 | merged cards share one sheet of glass |
+| [Power Flow Card Plus](https://github.com/flixlix/power-flow-card-plus) | 0.6.2 |  |
+
+Other cards usually work too, because they take their colours from the theme. If one looks wrong, [open an issue](https://github.com/KIRION-Engineering/atelier/issues) with a screenshot and the card's YAML.
+
+- **Bubble Card pop-ups** take their background from the theme, so the `bg_color` option of a pop-up has no effect with Atelier.
+- **A card without glass:** when you remove a card's background with card-mod, remove the blur and the glass edge as well:
+
+```yaml
+card_mod:
+  style: |
+    ha-card {
+      background: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      --atelier-edge: none;
+    }
+```
+
 ### Development
 
 ```bash
@@ -198,6 +233,41 @@ Ikony linii pochodzą z [Phosphor Icons](https://phosphoricons.com) (waga „lig
 ### Karty
 
 Konfiguracja YAML wszystkich kart: [docs/cards.md](docs/cards.md).
+
+### Zgodność z innymi kartami
+
+Sprawdzone z Atelier w trybie jasnym i ciemnym:
+
+| Dodatek | Sprawdzona wersja | Uwagi |
+|---|---|---|
+| [Mushroom](https://github.com/piitaya/lovelace-mushroom) | 5.5.1 | wszystkie karty i chipy |
+| [Bubble Card](https://github.com/Clooos/Bubble-Card) | 3.4.3 | wszystkie typy kart, także okna pop-up |
+| [card-mod](https://github.com/thomasloven/lovelace-card-mod) | 4.2.1 | własne style, także `::before` i `::after` |
+| [button-card](https://github.com/custom-cards/button-card) | 7.1.1 |  |
+| [mini-graph-card](https://github.com/kalkih/mini-graph-card) | 0.14.0 |  |
+| [ApexCharts Card](https://github.com/RomRider/apexcharts-card) | 3.2.0 |  |
+| [Mini Media Player](https://github.com/kalkih/mini-media-player) | 1.17.0 |  |
+| [auto-entities](https://github.com/thomasloven/lovelace-auto-entities) | 1.16.1 |  |
+| [layout-card](https://github.com/thomasloven/lovelace-layout-card) | 2.4.7 |  |
+| [stack-in-card](https://github.com/custom-cards/stack-in-card) | 0.2.0 | połączone karty to jedna tafla szkła |
+| [Vertical Stack In Card](https://github.com/ofekashery/vertical-stack-in-card) | 1.1.4 | połączone karty to jedna tafla szkła |
+| [Power Flow Card Plus](https://github.com/flixlix/power-flow-card-plus) | 0.6.2 |  |
+
+Inne karty zwykle też działają, bo biorą kolory z motywu. Jeśli któraś wygląda źle, [zgłoś to](https://github.com/KIRION-Engineering/atelier/issues) ze zrzutem ekranu i kodem YAML karty.
+
+- **Okna pop-up Bubble Card** biorą tło z motywu, więc opcja `bg_color` okna nie działa z Atelier.
+- **Karta bez szkła:** gdy usuwasz tło karty przez card-mod, usuń też rozmycie i szklaną krawędź:
+
+```yaml
+card_mod:
+  style: |
+    ha-card {
+      background: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      --atelier-edge: none;
+    }
+```
 
 ### Rozwój
 

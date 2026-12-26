@@ -319,6 +319,9 @@ def _mode_vars(palette: dict[str, Any], mode: str) -> dict[str, str]:
         "atelier-icon-glow": "55%" if dark else "45%",
         "atelier-stroke": "rgba(255, 255, 255, 0.09)" if dark else "rgba(255, 255, 255, 0.78)",
         "atelier-dialog-background": "rgba(20, 23, 30, 0.74)" if dark else "rgba(248, 249, 251, 0.78)",
+        # Cards inside a merged card (stack-in-card and similar) add no glass.
+        "atelier-inner-background": "transparent",
+        "atelier-inner-filter": "none",
         # Bubble Card fills active buttons with its accent and keeps the normal
         # text on top, so it gets the accent as a surface, not as a text tone.
         "bubble-accent-color": accent_surface(palette["accent"], mode),
