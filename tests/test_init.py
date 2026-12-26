@@ -49,6 +49,24 @@ async def test_config_flow_single_instance(hass, config_dir):
     assert again["type"] is FlowResultType.ABORT
 
 
+async def test_config_flow_restarts_after_abandoned_form(hass, config_dir):
+    """A form left open by a closed or reloaded tab must not block a new one."""
+    assert await async_setup_component(hass, "frontend", {})
+    flow = hass.config_entries.flow
+    abandoned = await flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    assert abandoned["type"] is FlowResultType.FORM
+
+    again = await flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    assert again["type"] is FlowResultType.FORM, again.get("reason")
+    result = await flow.async_configure(again["flow_id"], {"default_theme": "atelier"})
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    await hass.async_block_till_done()
+
+    # Finishing the setup also clears the abandoned form, so only one entry can exist.
+    assert not flow.async_progress_by_handler(DOMAIN, include_uninitialized=True)
+    assert len(hass.config_entries.async_entries(DOMAIN)) == 1
+
+
 async def test_setup_serves_modules_panel_and_theme(hass, config_dir, hass_client):
     await setup_entry(hass, {"default_theme": "atelier"})
 

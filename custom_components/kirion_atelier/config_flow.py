@@ -46,7 +46,10 @@ class KirionAtelierConfigFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        await self.async_set_unique_id(DOMAIN)
+        # Home Assistant keeps a form open after its browser tab is closed or
+        # reloaded. Such a leftover must not block a new setup; it is dropped
+        # as soon as any form is submitted.
+        await self.async_set_unique_id(DOMAIN, raise_on_progress=False)
         self._abort_if_unique_id_configured()
         if user_input is not None:
             return self.async_create_entry(
