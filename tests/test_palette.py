@@ -11,6 +11,7 @@ from custom_components.kirion_atelier.palette import (
     accent_tones,
     build_theme,
     hex_to_oklch,
+    hex_to_rgb,
     normalize_palette,
     oklch_to_hex,
     theme_yaml,
@@ -60,16 +61,26 @@ def _luminance(rgb):
     return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
 
 
+def _contrast(one, two):
+    lighter, darker = sorted((_luminance(one), _luminance(two)), reverse=True)
+    return (lighter + 0.05) / (darker + 0.05)
+
+
 @pytest.mark.parametrize("mode", ["light", "dark"])
 @pytest.mark.parametrize("behind", [0, 255])
 def test_bubble_card_popups_stay_readable(mode, behind):
     """Bubble Card ignores the alpha of ha-card-background, so pop-ups need their own colour."""
     theme = build_theme({"opacity": 0})[mode]
     r, g, b, alpha = map(float, re.findall(r"[\d.]+", theme["bubble-pop-up-main-background-color"]))
-    surface = _luminance([c * alpha + behind * (1 - alpha) for c in (r, g, b)])
-    text = _luminance([int(theme["primary-text-color"][i : i + 2], 16) for i in (1, 3, 5)])
-    lighter, darker = max(surface, text), min(surface, text)
-    assert (lighter + 0.05) / (darker + 0.05) > 7
+    surface = [c * alpha + behind * (1 - alpha) for c in (r, g, b)]
+    assert _contrast(surface, hex_to_rgb(theme["primary-text-color"])) > 7
+
+
+@pytest.mark.parametrize("mode", ["light", "dark"])
+@pytest.mark.parametrize("accent", [preset[1] for preset in PRESETS.values()] + ["#FFFF00", "#0000FF", "#FF0000", "#000000"])
+def test_bubble_card_accent_carries_text(mode, accent):
+    theme = build_theme({"accent": accent})[mode]
+    assert _contrast(hex_to_rgb(theme["bubble-accent-color"]), hex_to_rgb(theme["primary-text-color"])) > 4.5
 
 
 def test_yaml_is_one_theme_with_both_modes():

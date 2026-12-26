@@ -98,7 +98,9 @@ export const THEMES = {
       "atelier-icon-glow": "45%",
       "atelier-stroke": "rgba(255, 255, 255, 0.78)",
       "atelier-dialog-background": "rgba(248, 249, 251, 0.78)",
+      "bubble-accent-color": "#81ABF5",
       "bubble-pop-up-main-background-color": "rgba(248, 249, 251, 0.88)",
+      "atelier-tint": "0.35",
       "bubble-backdrop-background-color": "rgba(20, 26, 40, 0.32)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
@@ -200,7 +202,9 @@ export const THEMES = {
       "atelier-icon-glow": "55%",
       "atelier-stroke": "rgba(255, 255, 255, 0.09)",
       "atelier-dialog-background": "rgba(20, 23, 30, 0.74)",
+      "bubble-accent-color": "#4267AC",
       "bubble-pop-up-main-background-color": "rgba(20, 23, 30, 0.88)",
+      "atelier-tint": "0.35",
       "bubble-backdrop-background-color": "rgba(4, 6, 10, 0.6)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
@@ -304,7 +308,9 @@ export const THEMES = {
       "atelier-icon-glow": "45%",
       "atelier-stroke": "rgba(255, 255, 255, 0.78)",
       "atelier-dialog-background": "rgba(248, 249, 251, 0.78)",
+      "bubble-accent-color": "#7FBB94",
       "bubble-pop-up-main-background-color": "rgba(248, 249, 251, 0.88)",
+      "atelier-tint": "0.35",
       "bubble-backdrop-background-color": "rgba(20, 26, 40, 0.32)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
@@ -406,7 +412,9 @@ export const THEMES = {
       "atelier-icon-glow": "55%",
       "atelier-stroke": "rgba(255, 255, 255, 0.09)",
       "atelier-dialog-background": "rgba(20, 23, 30, 0.74)",
+      "bubble-accent-color": "#3D7754",
       "bubble-pop-up-main-background-color": "rgba(20, 23, 30, 0.88)",
+      "atelier-tint": "0.35",
       "bubble-backdrop-background-color": "rgba(4, 6, 10, 0.6)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
@@ -510,7 +518,9 @@ export const THEMES = {
       "atelier-icon-glow": "45%",
       "atelier-stroke": "rgba(255, 255, 255, 0.78)",
       "atelier-dialog-background": "rgba(248, 249, 251, 0.78)",
+      "bubble-accent-color": "#D79F4C",
       "bubble-pop-up-main-background-color": "rgba(248, 249, 251, 0.88)",
+      "atelier-tint": "0.35",
       "bubble-backdrop-background-color": "rgba(20, 26, 40, 0.32)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
@@ -612,7 +622,9 @@ export const THEMES = {
       "atelier-icon-glow": "55%",
       "atelier-stroke": "rgba(255, 255, 255, 0.09)",
       "atelier-dialog-background": "rgba(20, 23, 30, 0.74)",
+      "bubble-accent-color": "#8D5E00",
       "bubble-pop-up-main-background-color": "rgba(20, 23, 30, 0.88)",
+      "atelier-tint": "0.35",
       "bubble-backdrop-background-color": "rgba(4, 6, 10, 0.6)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
@@ -716,7 +728,9 @@ export const THEMES = {
       "atelier-icon-glow": "45%",
       "atelier-stroke": "rgba(255, 255, 255, 0.78)",
       "atelier-dialog-background": "rgba(248, 249, 251, 0.78)",
+      "bubble-accent-color": "#E38EA3",
       "bubble-pop-up-main-background-color": "rgba(248, 249, 251, 0.88)",
+      "atelier-tint": "0.35",
       "bubble-backdrop-background-color": "rgba(20, 26, 40, 0.32)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
@@ -818,7 +832,9 @@ export const THEMES = {
       "atelier-icon-glow": "55%",
       "atelier-stroke": "rgba(255, 255, 255, 0.09)",
       "atelier-dialog-background": "rgba(20, 23, 30, 0.74)",
+      "bubble-accent-color": "#9A4C62",
       "bubble-pop-up-main-background-color": "rgba(20, 23, 30, 0.88)",
+      "atelier-tint": "0.35",
       "bubble-backdrop-background-color": "rgba(4, 6, 10, 0.6)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
@@ -922,7 +938,9 @@ export const THEMES = {
       "atelier-icon-glow": "45%",
       "atelier-stroke": "rgba(255, 255, 255, 0.78)",
       "atelier-dialog-background": "rgba(248, 249, 251, 0.78)",
+      "bubble-accent-color": "#AE9CEF",
       "bubble-pop-up-main-background-color": "rgba(248, 249, 251, 0.88)",
+      "atelier-tint": "0.35",
       "bubble-backdrop-background-color": "rgba(20, 26, 40, 0.32)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
@@ -1024,7 +1042,9 @@ export const THEMES = {
       "atelier-icon-glow": "55%",
       "atelier-stroke": "rgba(255, 255, 255, 0.09)",
       "atelier-dialog-background": "rgba(20, 23, 30, 0.74)",
+      "bubble-accent-color": "#6D5AA6",
       "bubble-pop-up-main-background-color": "rgba(20, 23, 30, 0.88)",
+      "atelier-tint": "0.35",
       "bubble-backdrop-background-color": "rgba(4, 6, 10, 0.6)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
@@ -1128,7 +1148,9 @@ export const THEMES = {
       "atelier-icon-glow": "45%",
       "atelier-stroke": "rgba(255, 255, 255, 0.78)",
       "atelier-dialog-background": "rgba(248, 249, 251, 0.78)",
+      "bubble-accent-color": "#51BFB8",
       "bubble-pop-up-main-background-color": "rgba(248, 249, 251, 0.88)",
+      "atelier-tint": "0.35",
       "bubble-backdrop-background-color": "rgba(20, 26, 40, 0.32)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
@@ -1230,7 +1252,9 @@ export const THEMES = {
       "atelier-icon-glow": "55%",
       "atelier-stroke": "rgba(255, 255, 255, 0.09)",
       "atelier-dialog-background": "rgba(20, 23, 30, 0.74)",
+      "bubble-accent-color": "#007974",
       "bubble-pop-up-main-background-color": "rgba(20, 23, 30, 0.88)",
+      "atelier-tint": "0.35",
       "bubble-backdrop-background-color": "rgba(4, 6, 10, 0.6)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
@@ -1334,7 +1358,9 @@ export const THEMES = {
       "atelier-icon-glow": "45%",
       "atelier-stroke": "rgba(255, 255, 255, 0.78)",
       "atelier-dialog-background": "rgba(248, 249, 251, 0.78)",
+      "bubble-accent-color": "#EA9072",
       "bubble-pop-up-main-background-color": "rgba(248, 249, 251, 0.88)",
+      "atelier-tint": "0.35",
       "bubble-backdrop-background-color": "rgba(20, 26, 40, 0.32)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
@@ -1436,7 +1462,9 @@ export const THEMES = {
       "atelier-icon-glow": "55%",
       "atelier-stroke": "rgba(255, 255, 255, 0.09)",
       "atelier-dialog-background": "rgba(20, 23, 30, 0.74)",
+      "bubble-accent-color": "#A04D32",
       "bubble-pop-up-main-background-color": "rgba(20, 23, 30, 0.88)",
+      "atelier-tint": "0.35",
       "bubble-backdrop-background-color": "rgba(4, 6, 10, 0.6)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
@@ -1540,7 +1568,9 @@ export const THEMES = {
       "atelier-icon-glow": "45%",
       "atelier-stroke": "rgba(255, 255, 255, 0.78)",
       "atelier-dialog-background": "rgba(248, 249, 251, 0.78)",
+      "bubble-accent-color": "#A9ABAF",
       "bubble-pop-up-main-background-color": "rgba(248, 249, 251, 0.88)",
+      "atelier-tint": "0.35",
       "bubble-backdrop-background-color": "rgba(20, 26, 40, 0.32)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
@@ -1642,7 +1672,9 @@ export const THEMES = {
       "atelier-icon-glow": "55%",
       "atelier-stroke": "rgba(255, 255, 255, 0.09)",
       "atelier-dialog-background": "rgba(20, 23, 30, 0.74)",
+      "bubble-accent-color": "#5C5E61",
       "bubble-pop-up-main-background-color": "rgba(20, 23, 30, 0.88)",
+      "atelier-tint": "0.35",
       "bubble-backdrop-background-color": "rgba(4, 6, 10, 0.6)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"

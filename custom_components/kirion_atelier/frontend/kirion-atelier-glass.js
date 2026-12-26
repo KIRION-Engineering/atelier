@@ -33,18 +33,42 @@
       border-radius: 999px; overflow: hidden; transition: box-shadow 0.2s ease;`;
   const RING = "box-shadow: 0 0 0 2px var(--atelier-accent, var(--primary-color));";
 
+  // Cards that draw no surface of their own get no glass either: no edge and no
+  // blur, which would show as a tinted rectangle. The switch is reset for the
+  // card's children, so cards nested inside keep their edge.
+  const NO_GLASS = (card = "ha-card") => `
+      ${card} { --atelier-no-edge: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      ${card} > * { --atelier-no-edge: initial; }`;
+
   // tag -> CSS adopted into that element's shadow root.
   const PATCHES = {
     // The edge is a layer above the card's content (inset shadows on the card
-    // itself are painted below it, so artwork or dials would hide them).
+    // itself are painted below it, so artwork or dials would hide them). It
+    // hangs on the inner slot: the card's own ::before and ::after belong to
+    // users' card-mod styles, which would otherwise merge with it.
     "ha-card": `
       :host { ${GLASS} }
-      :host::after {
+      slot:not([name]) { border-radius: inherit; }
+      slot:not([name])::after {
         content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-        border-radius: inherit; box-shadow: var(--atelier-edge, none);
+        border-radius: inherit; box-shadow: var(--atelier-no-edge, var(--atelier-edge, none));
       }`,
-    // Headings are plain text on the page: no glass edge or blur around them.
-    "hui-heading-card": `ha-card { --atelier-edge: none; --atelier-backdrop: none; }`,
+    // Headings, titles and text-only cards are plain text on the page.
+    "hui-heading-card": NO_GLASS(),
+    "hui-markdown-card": NO_GLASS("ha-card.text-only"),
+    "mushroom-title-card": NO_GLASS(),
+    "mushroom-chips-card": NO_GLASS(),
+    // Bubble Card paints a pill inside a transparent ha-card: match its radius
+    // (the card sets its own inline, hence !important),
+    // skip the types without a surface, and tint an active climate card instead
+    // of filling it, because the state colours are too close to the text.
+    "bubble-card": `
+      ha-card {
+        border-radius: var(--bubble-card-type-border-radius,
+          var(--bubble-border-radius, calc(var(--row-height, 56px) / 2))) !important;
+      }
+      ${NO_GLASS("ha-card:is(.horizontal-buttons-stack-card, :has(.bubble-separator, .bubble-empty-column, .bubble-container.no-background))")}
+      .bubble-climate > .bubble-background { opacity: var(--atelier-tint, 1); }`,
     // Soft glow under the icon of active tiles, in the icon's own colour.
     "ha-tile-icon": `
       :host(:not([data-state="off"]):not([data-state="closed"]):not([data-state="locked"])
@@ -149,7 +173,8 @@
   // ships a scoped-registry polyfill: get() misses elements defined before it,
   // an instance's constructor misses elements defined after it, and for a tag
   // that is not defined yet it hands out a placeholder class. So accept only a
-  // class that really has elementStyles, from either source. Many cards are
+  // class that really has elementStyles (or, for cards made without Lit, a
+  // setConfig method), from either source. Many cards are
   // defined lazily, when a dashboard first uses them: wake on whenDefined(),
   // with a slow poll as the fallback.
   async function classOf(tag) {
@@ -157,7 +182,7 @@
     const whenDefined = customElements.whenDefined(tag).then(() => (defined = true));
     for (let i = 0; ; i++) {
       for (const ctor of [customElements.get(tag), document.createElement(tag).constructor]) {
-        if (ctor && Array.isArray(ctor.elementStyles)) return ctor;
+        if (ctor && (Array.isArray(ctor.elementStyles) || ctor.prototype?.setConfig)) return ctor;
       }
       const delay = new Promise((resolve) => setTimeout(resolve, Math.min(250 * 2 ** i, 30000)));
       await (defined ? delay : Promise.race([whenDefined, delay]));
@@ -172,6 +197,17 @@
     // would not work: browsers read lifecycle callbacks once, at define().)
     if (Array.isArray(ctor.elementStyles) && !ctor.elementStyles.includes(sheet)) {
       ctor.elementStyles.push(sheet);
+    }
+    // Cards made without Lit: adopt it once Home Assistant has configured them.
+    if (!Array.isArray(ctor.elementStyles) && !ctor.prototype.setConfig.atelier) {
+      const setConfig = ctor.prototype.setConfig;
+      ctor.prototype.setConfig = function (...args) {
+        const result = setConfig.apply(this, args);
+        adopt(this, sheet);
+        requestAnimationFrame(() => adopt(this, sheet));
+        return result;
+      };
+      ctor.prototype.setConfig.atelier = true;
     }
     // Instances that already have a shadow root.
     for (const el of deep(document)) if (el.localName === tag) adopt(el, sheet);

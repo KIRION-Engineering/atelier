@@ -143,6 +143,16 @@ def accent_tones(accent: str) -> dict[str, str]:
     }
 
 
+def accent_surface(accent: str, mode: str) -> str:
+    """The accent as a filled surface that carries the mode's own text colour."""
+    _, C, H = hex_to_oklch(accent)
+    if _neutral(C):
+        return oklch_to_hex(0.48 if mode == "dark" else 0.74, C, H)
+    # Bubble Card also colours the icon next to the fill with it, on a disc in
+    # the card colour, so it sits as far from both as the text allows.
+    return oklch_to_hex(0.52 if mode == "dark" else 0.74, min(C, 0.13), H)
+
+
 def _glow_hues(accent: str, harmony: str) -> tuple[float, float, float, float]:
     """Hue of the three background glows, plus their chroma."""
     _, C, H = hex_to_oklch(accent)
@@ -309,10 +319,15 @@ def _mode_vars(palette: dict[str, Any], mode: str) -> dict[str, str]:
         "atelier-icon-glow": "55%" if dark else "45%",
         "atelier-stroke": "rgba(255, 255, 255, 0.09)" if dark else "rgba(255, 255, 255, 0.78)",
         "atelier-dialog-background": "rgba(20, 23, 30, 0.74)" if dark else "rgba(248, 249, 251, 0.78)",
+        # Bubble Card fills active buttons with its accent and keeps the normal
+        # text on top, so it gets the accent as a surface, not as a text tone.
+        "bubble-accent-color": accent_surface(palette["accent"], mode),
         # Bubble Card derives its pop-up colours from ha-card-background and drops
         # the alpha, so dark glass (white at a few percent) became a white pop-up
         # with light text. Give it solid enough surfaces of its own.
         "bubble-pop-up-main-background-color": "rgba(20, 23, 30, 0.88)" if dark else "rgba(248, 249, 251, 0.88)",
+        # Strength of the state colour behind an active Bubble Card climate card.
+        "atelier-tint": "0.35",
         "bubble-backdrop-background-color": "rgba(4, 6, 10, 0.6)" if dark else "rgba(20, 26, 40, 0.32)",
         "atelier-radius": "22px",
         "atelier-radius-sm": "14px",
