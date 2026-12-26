@@ -43,6 +43,8 @@
         content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
         border-radius: inherit; box-shadow: var(--atelier-edge, none);
       }`,
+    // Headings are plain text on the page: no glass edge or blur around them.
+    "hui-heading-card": `ha-card { --atelier-edge: none; --atelier-backdrop: none; }`,
     // Soft glow under the icon of active tiles, in the icon's own colour.
     "ha-tile-icon": `
       :host(:not([data-state="off"]):not([data-state="closed"]):not([data-state="locked"])
