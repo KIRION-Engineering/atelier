@@ -98,6 +98,8 @@ export const THEMES = {
       "atelier-icon-glow": "45%",
       "atelier-stroke": "rgba(255, 255, 255, 0.78)",
       "atelier-dialog-background": "rgba(248, 249, 251, 0.78)",
+      "bubble-pop-up-main-background-color": "rgba(248, 249, 251, 0.88)",
+      "bubble-backdrop-background-color": "rgba(20, 26, 40, 0.32)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
     },
@@ -198,6 +200,8 @@ export const THEMES = {
       "atelier-icon-glow": "55%",
       "atelier-stroke": "rgba(255, 255, 255, 0.09)",
       "atelier-dialog-background": "rgba(20, 23, 30, 0.74)",
+      "bubble-pop-up-main-background-color": "rgba(20, 23, 30, 0.88)",
+      "bubble-backdrop-background-color": "rgba(4, 6, 10, 0.6)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
     }
@@ -300,6 +304,8 @@ export const THEMES = {
       "atelier-icon-glow": "45%",
       "atelier-stroke": "rgba(255, 255, 255, 0.78)",
       "atelier-dialog-background": "rgba(248, 249, 251, 0.78)",
+      "bubble-pop-up-main-background-color": "rgba(248, 249, 251, 0.88)",
+      "bubble-backdrop-background-color": "rgba(20, 26, 40, 0.32)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
     },
@@ -400,6 +406,8 @@ export const THEMES = {
       "atelier-icon-glow": "55%",
       "atelier-stroke": "rgba(255, 255, 255, 0.09)",
       "atelier-dialog-background": "rgba(20, 23, 30, 0.74)",
+      "bubble-pop-up-main-background-color": "rgba(20, 23, 30, 0.88)",
+      "bubble-backdrop-background-color": "rgba(4, 6, 10, 0.6)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
     }
@@ -502,6 +510,8 @@ export const THEMES = {
       "atelier-icon-glow": "45%",
       "atelier-stroke": "rgba(255, 255, 255, 0.78)",
       "atelier-dialog-background": "rgba(248, 249, 251, 0.78)",
+      "bubble-pop-up-main-background-color": "rgba(248, 249, 251, 0.88)",
+      "bubble-backdrop-background-color": "rgba(20, 26, 40, 0.32)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
     },
@@ -602,6 +612,8 @@ export const THEMES = {
       "atelier-icon-glow": "55%",
       "atelier-stroke": "rgba(255, 255, 255, 0.09)",
       "atelier-dialog-background": "rgba(20, 23, 30, 0.74)",
+      "bubble-pop-up-main-background-color": "rgba(20, 23, 30, 0.88)",
+      "bubble-backdrop-background-color": "rgba(4, 6, 10, 0.6)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
     }
@@ -704,6 +716,8 @@ export const THEMES = {
       "atelier-icon-glow": "45%",
       "atelier-stroke": "rgba(255, 255, 255, 0.78)",
       "atelier-dialog-background": "rgba(248, 249, 251, 0.78)",
+      "bubble-pop-up-main-background-color": "rgba(248, 249, 251, 0.88)",
+      "bubble-backdrop-background-color": "rgba(20, 26, 40, 0.32)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
     },
@@ -804,6 +818,8 @@ export const THEMES = {
       "atelier-icon-glow": "55%",
       "atelier-stroke": "rgba(255, 255, 255, 0.09)",
       "atelier-dialog-background": "rgba(20, 23, 30, 0.74)",
+      "bubble-pop-up-main-background-color": "rgba(20, 23, 30, 0.88)",
+      "bubble-backdrop-background-color": "rgba(4, 6, 10, 0.6)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
     }
@@ -906,6 +922,8 @@ export const THEMES = {
       "atelier-icon-glow": "45%",
       "atelier-stroke": "rgba(255, 255, 255, 0.78)",
       "atelier-dialog-background": "rgba(248, 249, 251, 0.78)",
+      "bubble-pop-up-main-background-color": "rgba(248, 249, 251, 0.88)",
+      "bubble-backdrop-background-color": "rgba(20, 26, 40, 0.32)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
     },
@@ -1006,6 +1024,8 @@ export const THEMES = {
       "atelier-icon-glow": "55%",
       "atelier-stroke": "rgba(255, 255, 255, 0.09)",
       "atelier-dialog-background": "rgba(20, 23, 30, 0.74)",
+      "bubble-pop-up-main-background-color": "rgba(20, 23, 30, 0.88)",
+      "bubble-backdrop-background-color": "rgba(4, 6, 10, 0.6)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
     }
@@ -1108,6 +1128,8 @@ export const THEMES = {
       "atelier-icon-glow": "45%",
       "atelier-stroke": "rgba(255, 255, 255, 0.78)",
       "atelier-dialog-background": "rgba(248, 249, 251, 0.78)",
+      "bubble-pop-up-main-background-color": "rgba(248, 249, 251, 0.88)",
+      "bubble-backdrop-background-color": "rgba(20, 26, 40, 0.32)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
     },
@@ -1208,6 +1230,8 @@ export const THEMES = {
       "atelier-icon-glow": "55%",
       "atelier-stroke": "rgba(255, 255, 255, 0.09)",
       "atelier-dialog-background": "rgba(20, 23, 30, 0.74)",
+      "bubble-pop-up-main-background-color": "rgba(20, 23, 30, 0.88)",
+      "bubble-backdrop-background-color": "rgba(4, 6, 10, 0.6)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
     }
@@ -1310,6 +1334,8 @@ export const THEMES = {
       "atelier-icon-glow": "45%",
       "atelier-stroke": "rgba(255, 255, 255, 0.78)",
       "atelier-dialog-background": "rgba(248, 249, 251, 0.78)",
+      "bubble-pop-up-main-background-color": "rgba(248, 249, 251, 0.88)",
+      "bubble-backdrop-background-color": "rgba(20, 26, 40, 0.32)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
     },
@@ -1410,6 +1436,8 @@ export const THEMES = {
       "atelier-icon-glow": "55%",
       "atelier-stroke": "rgba(255, 255, 255, 0.09)",
       "atelier-dialog-background": "rgba(20, 23, 30, 0.74)",
+      "bubble-pop-up-main-background-color": "rgba(20, 23, 30, 0.88)",
+      "bubble-backdrop-background-color": "rgba(4, 6, 10, 0.6)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
     }
@@ -1512,6 +1540,8 @@ export const THEMES = {
       "atelier-icon-glow": "45%",
       "atelier-stroke": "rgba(255, 255, 255, 0.78)",
       "atelier-dialog-background": "rgba(248, 249, 251, 0.78)",
+      "bubble-pop-up-main-background-color": "rgba(248, 249, 251, 0.88)",
+      "bubble-backdrop-background-color": "rgba(20, 26, 40, 0.32)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
     },
@@ -1612,6 +1642,8 @@ export const THEMES = {
       "atelier-icon-glow": "55%",
       "atelier-stroke": "rgba(255, 255, 255, 0.09)",
       "atelier-dialog-background": "rgba(20, 23, 30, 0.74)",
+      "bubble-pop-up-main-background-color": "rgba(20, 23, 30, 0.88)",
+      "bubble-backdrop-background-color": "rgba(4, 6, 10, 0.6)",
       "atelier-radius": "22px",
       "atelier-radius-sm": "14px"
     }

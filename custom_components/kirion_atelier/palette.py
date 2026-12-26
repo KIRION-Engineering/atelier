@@ -309,6 +309,11 @@ def _mode_vars(palette: dict[str, Any], mode: str) -> dict[str, str]:
         "atelier-icon-glow": "55%" if dark else "45%",
         "atelier-stroke": "rgba(255, 255, 255, 0.09)" if dark else "rgba(255, 255, 255, 0.78)",
         "atelier-dialog-background": "rgba(20, 23, 30, 0.74)" if dark else "rgba(248, 249, 251, 0.78)",
+        # Bubble Card derives its pop-up colours from ha-card-background and drops
+        # the alpha, so dark glass (white at a few percent) became a white pop-up
+        # with light text. Give it solid enough surfaces of its own.
+        "bubble-pop-up-main-background-color": "rgba(20, 23, 30, 0.88)" if dark else "rgba(248, 249, 251, 0.88)",
+        "bubble-backdrop-background-color": "rgba(4, 6, 10, 0.6)" if dark else "rgba(20, 26, 40, 0.32)",
         "atelier-radius": "22px",
         "atelier-radius-sm": "14px",
     }

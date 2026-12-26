@@ -55,6 +55,23 @@ def test_theme_has_no_card_outline_and_respects_glass_settings():
     assert theme["dark"]["ha-card-background"] == "rgba(255, 255, 255, 0.140)"
 
 
+def _luminance(rgb):
+    linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in (v / 255 for v in rgb)]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+
+@pytest.mark.parametrize("mode", ["light", "dark"])
+@pytest.mark.parametrize("behind", [0, 255])
+def test_bubble_card_popups_stay_readable(mode, behind):
+    """Bubble Card ignores the alpha of ha-card-background, so pop-ups need their own colour."""
+    theme = build_theme({"opacity": 0})[mode]
+    r, g, b, alpha = map(float, re.findall(r"[\d.]+", theme["bubble-pop-up-main-background-color"]))
+    surface = _luminance([c * alpha + behind * (1 - alpha) for c in (r, g, b)])
+    text = _luminance([int(theme["primary-text-color"][i : i + 2], 16) for i in (1, 3, 5)])
+    lighter, darker = max(surface, text), min(surface, text)
+    assert (lighter + 0.05) / (darker + 0.05) > 7
+
+
 def test_yaml_is_one_theme_with_both_modes():
     text = theme_yaml({})
     assert text.count("\nKIRION Atelier:\n") == 1
