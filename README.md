@@ -108,40 +108,6 @@ Checked with Atelier in light and dark mode:
 
 Other cards usually work too, because they take their colours from the theme. If one looks wrong, [open an issue](https://github.com/KIRION-Engineering/atelier/issues) with a screenshot and the card's YAML.
 
-- **Bubble Card pop-ups** take their background from the theme, so the `bg_color` option of a pop-up has no effect with Atelier.
-- **A card without glass:** when you remove a card's background with card-mod, remove the blur and the glass edge as well:
-
-```yaml
-card_mod:
-  style: |
-    ha-card {
-      background: none;
-      box-shadow: none;
-      backdrop-filter: none;
-      --atelier-edge: none;
-    }
-```
-
-### Development
-
-```bash
-npm run build   # palette.py → demo/themes.generated.js; ikonaatelier.svg + assets/icons/phosphor → kirion set
-npm run demo    # http://localhost:8787/demo/ — card preview without Home Assistant
-npm test        # integration tests in a real Home Assistant
-```
-
-| Path | Contents |
-|---|---|
-| `custom_components/kirion_atelier/` | the integration (this is what gets installed) |
-| `…/palette.py` | the single source of colour: palette → theme (OKLCH, presets, harmonies) |
-| `…/websocket.py` | Atelier Panel API: `kirion_atelier/get`, `/preview`, `/save` |
-| `…/frontend/` | the Glass, Cards and Atelier Panel modules |
-| `ikonaatelier.svg` | the Atelier Panel sidebar icon (`kirion:atelier`); run `npm run build` after changing it |
-| `demo/` | preview page with a mock Home Assistant |
-| `tests/` | pytest tests |
-
-For a release, bump `version` in `manifest.json` and the version in the JS file headers, then create a GitHub release with the tag `v<version>`. Users see releases as updates. Documentation and release notes are written in English first, with Polish below.
-
 ### Licence and attribution
 
 The code is licensed under the **GNU GPL v3 or later** (see [LICENSE](LICENSE)). You may use and develop it, but anyone who copies it, changes it or builds their own project on it must:
@@ -254,40 +220,6 @@ Sprawdzone z Atelier w trybie jasnym i ciemnym:
 | [Power Flow Card Plus](https://github.com/flixlix/power-flow-card-plus) | 0.6.2 |  |
 
 Inne karty zwykle też działają, bo biorą kolory z motywu. Jeśli któraś wygląda źle, [zgłoś to](https://github.com/KIRION-Engineering/atelier/issues) ze zrzutem ekranu i kodem YAML karty.
-
-- **Okna pop-up Bubble Card** biorą tło z motywu, więc opcja `bg_color` okna nie działa z Atelier.
-- **Karta bez szkła:** gdy usuwasz tło karty przez card-mod, usuń też rozmycie i szklaną krawędź:
-
-```yaml
-card_mod:
-  style: |
-    ha-card {
-      background: none;
-      box-shadow: none;
-      backdrop-filter: none;
-      --atelier-edge: none;
-    }
-```
-
-### Rozwój
-
-```bash
-npm run build   # palette.py → demo/themes.generated.js; ikonaatelier.svg + assets/icons/phosphor → zestaw kirion
-npm run demo    # http://localhost:8787/demo/ — podgląd kart bez Home Assistanta
-npm test        # testy integracji w prawdziwym Home Assistancie
-```
-
-| Ścieżka | Zawartość |
-|---|---|
-| `custom_components/kirion_atelier/` | integracja (ta część jest instalowana) |
-| `…/palette.py` | jedyne źródło kolorów: paleta → motyw (OKLCH, presety, harmonie) |
-| `…/websocket.py` | API Atelier Panel: `kirion_atelier/get`, `/preview`, `/save` |
-| `…/frontend/` | moduły Glass, Cards i Atelier Panel |
-| `ikonaatelier.svg` | ikona Atelier Panel w pasku bocznym (`kirion:atelier`); po zmianie uruchom `npm run build` |
-| `demo/` | strona podglądu z atrapą Home Assistanta |
-| `tests/` | testy pytest |
-
-Przy wydaniu podbij `version` w `manifest.json` i wersję w nagłówkach plików JS, potem utwórz release na GitHubie z tagiem `v<wersja>`. Użytkownicy widzą wydania jako aktualizacje. Dokumentację i opisy wydań piszemy najpierw po angielsku, poniżej po polsku.
 
 ### Licencja i oznaczenie autora
 
