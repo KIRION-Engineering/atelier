@@ -61,10 +61,6 @@ frontend:
 
 New HA installations have this by default. If it is missing, the integration shows an issue in **Settings → Repairs** and Atelier Panel shows a warning. If `frontend:` is already there, add only the `themes:` line to it and do not create a second key.
 
-#### Updating from 0.2
-
-Version 0.2 had four separate themes (Ice, Sage, Amber, Mono). They are now presets of a single theme. The integration moves the previously chosen variant to Atelier Panel automatically. Users who had, for example, “KIRION Atelier Sage” selected in their profile need to choose “KIRION Atelier” once.
-
 #### Uninstalling
 
 Remove the integration in **Devices & services**. The theme and the saved palette are deleted, and the default theme returns to the standard one if the integration had set it. Then remove it from Marketplace or HACS.
@@ -173,10 +169,6 @@ frontend:
 ```
 
 Nowe instalacje HA mają to domyślnie. Jeśli tego brakuje, integracja pokaże zgłoszenie w **Ustawienia → Naprawy**, a Atelier Panel ostrzeżenie. Gdy `frontend:` już istnieje, dopisz do niego tylko linię `themes:`, nie twórz drugiego klucza.
-
-#### Aktualizacja z 0.2
-
-Wersja 0.2 miała cztery osobne motywy (Ice, Sage, Amber, Mono). Teraz to presety jednego motywu. Integracja przenosi wybrany wcześniej wariant do Atelier Panel automatycznie. Użytkownicy, którzy w profilu mieli wybrany np. „KIRION Atelier Sage”, muszą raz wybrać „KIRION Atelier”.
 
 #### Odinstalowanie
 
