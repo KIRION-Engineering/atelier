@@ -1,4 +1,4 @@
-/*! KIRION Atelier Glass v0.6.4
+/*! KIRION Atelier Glass v0.6.5
  * SPDX-License-Identifier: GPL-3.0-or-later
  * Copyright (c) 2026 KIRION. See NOTICE for the attribution requirements.
  *
@@ -11,7 +11,7 @@
  * use `frontend: extra_module_url` (whole UI) or a dashboard resource.
  */
 (() => {
-  const VERSION = "0.6.4";
+  const VERSION = "0.6.5";
   if (window.KirionAtelierGlass) return;
 
   const GLASS = `
